@@ -141,3 +141,19 @@ typeOf' (M t1 mt2) = Just (concat (map (fromJust . typeOf') mt2)) >>= const (typ
 -- typeOfM' :: MTe -> MTy
 -- typeOfM' [t] = typeOfM' 
 
+--------------------------------------------------------
+----------------- Example 3.3.8 ------------------------
+--------------------------------------------------------
+
+-- (λx^{A->A,A}.x^A->A x^A){I^A->A I^A, I^A I^tau}
+typA = Arr [Tau] Tau
+typAtoA = Arr [typA] typA
+x_A = V ("x", typA)
+x_AtoA = V ("x", typAtoA)
+
+id_tau = L ("x", [Tau]) (V ("x", Tau))
+id_A = L ("x", [typA]) x_A
+id_AtoA = L ("x", [typAtoA]) x_AtoA
+lamx_xx = L ("x", [typAtoA, typA]) (A x_AtoA [x_A])
+
+t = A lamx_xx [A id_AtoA [id_A], A id_A [id_tau]]

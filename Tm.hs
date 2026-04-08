@@ -205,22 +205,47 @@ mt n t = Tm n t ms
 ms :: Term -> Tm
 ms t = let d = maxdeg t in mt d t
 
--- Examples
+--------------------------------------------------------
+----------------- Example 2.5.11 -----------------------
+--------------------------------------------------------
 
-t0 = (V ("x",Tau))
-t1 = L ("x",Tau) (V ("x",Tau))
-t2 = (V ("y",Tau))
-t3 = A t1 t2
-t4 = M (M t1 t3) t3
-t5 = A t4 t2
+-- Delta = λxτ→τ.xτ→τ(xτ→τzτ)
+-- W = λyτ.wτ
 
-tII = A t1 t2
+s0 = (V ("x",Tau))
+s1 = L ("x",Tau) (V ("x",Tau))
+s2 = (V ("y",Tau))
+s3 = A s1 s2
+s4 = M (M s1 s3) s3
+s5 = A s4 s2
+
+tII = A s1 s2
 
 bx = ("x",Arr Tau Tau)
 vx = V bx
 vz = V ("z",Tau)
-t01 = L bx (A vx (A vx vz))
+
+sDelta = L bx (A vx (A vx vz))
 by = ("y",Tau)
 vw = V ("w",Tau)
-t02 = L by vw
-t = A t01 t02
+
+sW = L by vw
+
+t0 = A sDelta sW
+
+-- Usage
+
+-- ghci> ms t0
+-- Tm 2 (λx:τ→τ.x (x z)) (λy:τ.w)
+--   [((2,
+--      Rm 2 (λx:τ→τ.x (x z)) (λy:τ.w)
+--        [( Tm 1 (λx:τ→τ.x (x z)) (λy:τ.w) [],1),
+--         ( Tm 1 ((λy:τ.w) ((λy:τ.w) z))<λy:τ.w>
+--            [((1,
+--             Rm 1 ((λy:τ.w) ((λy:τ.w) z))<λy:τ.w>
+--               [( Tm 0 ((λy:τ.w) ((λy:τ.w) z))<λy:τ.w> [],1),
+--                ( Tm 0 ((λy:τ.w) ((w)<z>))<λy:τ.w> [],1),
+--                ( Tm 0 ((w)<(λy:τ.w) z>)<λy:τ.w> [],1),
+--                ( Tm 0 ((w)<(w)<z>>)<λy:τ.w> [],2)]),
+--             2)],1)]),
+--      1)]

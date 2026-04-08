@@ -204,3 +204,14 @@ typeOf' (M t1 t2) = typeOf' t2 >>= const (typeOf' t1)
 -- redexesAll $ simpd 3 $ simpd 4 $ simpd 5 tKKK
 -- []
 
+--------------------------------------------------------
+----------------- Example 2.4.21 -----------------------
+--------------------------------------------------------
+
+-- M = (λxτ.yτ→τ→τxτxτ)((λxτ→τ.xτ→τzτ)fτ→τ)
+lamx_yxx = L ("x", Tau) (A (A (V ("y", Arr Tau (Arr Tau Tau))) (V ("x", Tau))) (V ("x", Tau)))
+lamx_xz = L ("w", Arr Tau Tau) (A (V ("w", Arr Tau Tau)) (V ("z", Tau)))
+tM = A lamx_yxx (A lamx_xz (V ("f", Arr Tau Tau)))
+
+-- N = (λx.yxx)(fz)
+tN = A lamx_yxx (A (V ("f", Arr Tau Tau)) (V ("z", Tau)))
